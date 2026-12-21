@@ -1,0 +1,359 @@
+/* style-missions.css — миссии: карточка режима на вкладке «Бой», список миссий, выбор героев.
+   Подключается после style-battle.css (использует переменные из style.css и
+   классы .squad-sub, .squad-slot-thumb, .squad-hero-* из style-battle.css). */
+
+/* ---------- Режимы на вкладке «Бой» ---------- */
+.campaign-modes {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 2px;
+}
+
+.mode-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.mode-card:active { background: var(--panel-2); }
+
+.mode-icon { font-size: 38px; line-height: 1; }
+
+.mode-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mode-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mode-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mode-badge {
+  flex: 0 0 auto;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  line-height: 24px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2a1b00;
+  background: var(--accent);
+  border-radius: 12px;
+}
+
+.mode-badge[hidden] { display: none; }
+
+/* ---------- Экран миссий ---------- */
+.missions-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 12px 12px;
+  background: var(--bg);
+}
+
+.missions-screen.open { display: flex; }
+
+.msn-top {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.msn-top .btn-back {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.msn-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.msn-timer {
+  flex: 0 0 auto;
+  margin: 10px 0 8px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.msn-timer b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.msn-list {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Цвета рангов */
+.rank-b { --rk: #7fb4ff; }
+.rank-a { --rk: #6fd08c; }
+.rank-s { --rk: #c58bff; }
+.rank-sss { --rk: #f2b84b; }
+
+.msn-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid var(--rk, var(--line));
+  border-radius: 14px;
+}
+
+.msn-card.rank-sss {
+  background: linear-gradient(180deg, #3a2f1c, var(--panel));
+  box-shadow: 0 0 10px rgba(242, 184, 75, 0.3);
+}
+
+.msn-card.status-ready { box-shadow: 0 0 0 1px var(--rk), 0 0 12px rgba(111, 208, 140, 0.35); }
+
+.msn-empty {
+  justify-content: center;
+  min-height: 74px;
+  border: 1px dashed var(--line);
+  opacity: 0.6;
+}
+
+.msn-empty-text {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.msn-rank {
+  flex: 0 0 auto;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--rk);
+  background: rgba(0, 0, 0, 0.28);
+  border: 2px solid var(--rk);
+  border-radius: 12px;
+}
+
+.msn-card.rank-sss .msn-rank { font-size: 15px; }
+
+.msn-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.msn-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rk);
+}
+
+.msn-req {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.msn-meta {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: pre-wrap;
+}
+
+.msn-who {
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.msn-action {
+  flex: 0 0 auto;
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.msn-btn {
+  width: 100%;
+  padding: 10px 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #2a1b00;
+  background: linear-gradient(180deg, #ffd777, var(--accent));
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 var(--accent-dark);
+}
+
+.msn-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--accent-dark);
+}
+
+.msn-btn-collect {
+  background: linear-gradient(180deg, #9be8b0, var(--good));
+  box-shadow: 0 2px 0 #3f8f5a;
+}
+
+.msn-away {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.msn-clock {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.msn-refresh {
+  flex: 0 0 auto;
+  align-self: center;
+  width: min(100%, 300px);
+  margin-top: 14px;
+  padding: 11px 20px;
+  font-size: 16px;
+}
+
+/* ---------- Выбор героев ---------- */
+.msn-brief {
+  flex: 0 0 auto;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  white-space: pre-line;
+  line-height: 1.5;
+}
+
+.msn-slots {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.msn-slot {
+  flex: 0 1 120px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: var(--panel);
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+}
+
+.msn-slot.filled { border-style: solid; }
+
+.msn-slot.selected {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.msn-slot .squad-slot-thumb {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msn-slot .squad-slot-thumb .sprite-placeholder {
+  padding: 0;
+  gap: 0;
+  border-width: 1px;
+  border-radius: 6px;
+}
+
+.msn-slot .squad-slot-thumb .sprite-placeholder-icon { font-size: 24px; }
+.msn-slot .squad-slot-thumb .sprite-placeholder-label { display: none; }
+
+.msn-slot-req {
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.msn-heroes {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  align-content: start;
+}
+
+.msn-chip.disabled { opacity: 0.45; }
+
+.msn-chip.chosen {
+  border-color: var(--good);
+  box-shadow: 0 0 0 1px var(--good);
+}
+
+.msn-chip .squad-hero-lvl { white-space: normal; }
+
+.msn-chip-note {
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 12px;
+  color: var(--bad);
+}
+
+.msn-chip.chosen .msn-chip-note { color: var(--good); }
+
+.msn-send {
+  flex: 0 0 auto;
+  align-self: center;
+  width: min(100%, 300px);
+  margin-top: 14px;
+  padding: 11px 20px;
+  font-size: 17px;
+}

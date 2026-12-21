@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14111f">
+<title>Dimarus_38</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style-battle.css">
+<link rel="stylesheet" href="./style-missions.css">
+<link rel="stylesheet" href="./style-overlay.css">
+<link rel="stylesheet" href="./style-cheats.css">
+<link rel="stylesheet" href="./style-shop.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="header">
+    <div class="res-row">
+      <div class="res-item" data-tip-title="Деньги" data-tip="Основная валюта. Тратится на улучшение персонажей: чем выше уровень, тем дороже."><span class="res-icon">💵</span><span id="res-gold" class="res-value">0</span></div>
+      <div class="res-item" data-tip-title="Опыт" data-tip="Расходуется вместе с деньгами при улучшении персонажа и повышает его уровень и характеристики."><span class="res-icon">⭐</span><span id="res-exp" class="res-value">0</span></div>
+    </div>
+    <div class="debug-row">
+      <button id="btn-add-res" class="btn-debug" type="button">+Ресурсы</button>
+      <button id="btn-cheats" class="btn-debug" type="button">🛠 Читы</button>
+      <button id="btn-reset" class="btn-debug btn-debug-danger" type="button">Сброс прогресса</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section id="screen-campaign" class="screen" data-screen="campaign">
+      <div class="campaign-main">
+        <div class="campaign-modes">
+          <button id="btn-missions" class="mode-card" type="button">
+            <span class="mode-icon">📜</span>
+            <span class="mode-body">
+              <span class="mode-title">Миссии</span>
+              <span id="missions-sub" class="mode-sub">Отправляй героев за наградой</span>
+            </span>
+            <span id="missions-badge" class="mode-badge" hidden>0</span>
+          </button>
+          <button id="btn-training" class="mode-card" type="button">
+            <span class="mode-icon">🎯</span>
+            <span class="mode-body">
+              <span class="mode-title">Тренировка</span>
+              <span class="mode-sub">Бой без наград: манекены с 9999 HP</span>
+            </span>
+          </button>
+        </div>
+        <div class="campaign-bottom">
+          <button id="btn-level" class="btn-primary btn-level" type="button">Уровень 1</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-heroes" class="screen active" data-screen="heroes">
+      <h2 class="screen-title">Персонажи</h2>
+      <div id="heroes-list" class="heroes-list"></div>
+    </section>
+
+    <section id="screen-bag" class="screen" data-screen="bag">
+      <div class="stub">
+        <div class="stub-icon">💎</div>
+        <h2 class="stub-title">Артефакты в разработке</h2>
+      </div>
+    </section>
+
+    <section id="screen-shop" class="screen" data-screen="shop">
+      <h2 class="screen-title">Древняя лавка</h2>
+      <div id="shop-list" class="shop-list"></div>
+    </section>
+
+    <div id="hero-detail-bg" class="hero-detail-bg" aria-hidden="true"></div>
+    <div id="hero-detail" class="hero-detail" aria-hidden="true"></div>
+    <div id="skills-screen" class="skills-screen" aria-hidden="true"></div>
+    <div id="squad-screen" class="squad-screen" aria-hidden="true"></div>
+    <div id="missions-screen" class="missions-screen" aria-hidden="true"></div>
+  </main>
+
+  <nav id="footer">
+    <button class="nav-btn active" type="button" data-tab="heroes" data-icons="Characters.png"><span class="nav-icon">🧙</span><span class="nav-label">Персонажи</span></button>
+    <button class="nav-btn" type="button" data-tab="campaign" data-icons="Battle.png"><span class="nav-icon">⚔️</span><span class="nav-label">Бой</span></button>
+    <button class="nav-btn" type="button" data-tab="bag" data-icons="Artifacts.png"><span class="nav-icon">💎</span><span class="nav-label">Артефакты</span></button>
+    <button class="nav-btn" type="button" data-tab="shop" data-icons="Shop.png,Shop.PNG,Shop.jpg,Shop.JPG,Shop.jpeg,Shop.JPEG,Shop.webp"><span class="nav-icon">🛒</span><span class="nav-label">Магазин</span></button>
+  </nav>
+
+  <!-- Экран боя: поверх всего приложения (Canvas рисует арену и бойцов). -->
+  <div id="battle-screen" class="battle-screen" aria-hidden="true">
+    <canvas id="battle-canvas"></canvas>
+    <div class="battle-top">
+      <button id="btn-battle-pause" class="btn-back" type="button">⏸ Пауза</button>
+      <div id="battle-title" class="battle-title"></div>
+      <button id="btn-battle-speed" class="btn-back btn-speed" type="button">⏩ x1</button>
+    </div>
+    <div id="battle-result" class="battle-result"></div>
+    <div id="battle-reward" class="battle-reward"></div>
+    <div id="battle-pause" class="battle-pause" aria-hidden="true">
+      <div class="battle-pause-box">
+        <div id="pause-main">
+          <div class="battle-pause-title">Пауза</div>
+          <div class="battle-result-btns">
+            <button class="btn-primary" type="button" data-act="resume">Продолжить</button>
+            <button class="btn-menu" type="button" data-act="settings">Настройки</button>
+            <button id="btn-surrender" class="btn-menu btn-menu-danger" type="button" data-act="surrender">Сдаться</button>
+          </div>
+          <div class="battle-pause-hint">Если сдаться, награда и опыт не выдаются</div>
+        </div>
+        <div id="pause-settings" hidden>
+          <div class="battle-pause-title">Настройки</div>
+          <p class="battle-pause-text">Пока пусто</p>
+          <div class="battle-result-btns">
+            <button class="btn-menu" type="button" data-act="back">← Назад</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="battle-probe" class="battle-probe"></div>
+  </div>
+
+  <!-- Обучение: затемнение с подсвеченным «окошком» (4 плашки вокруг цели) и пузырь с текстом. -->
+  <div id="tutorial" class="tutorial" aria-hidden="true">
+    <div class="tut-block"></div>
+    <div class="tut-block"></div>
+    <div class="tut-block"></div>
+    <div class="tut-block"></div>
+    <div id="tut-ring" class="tut-ring"></div>
+    <div id="tut-shield" class="tut-shield"></div>
+    <div id="tut-bubble" class="tut-bubble">
+      <div id="tut-text" class="tut-text"></div>
+      <div id="tut-btns" class="tut-btns"></div>
+      <button id="tut-skip" class="tut-skip" type="button">Пропустить обучение</button>
+    </div>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="tooltip"></div>
+  <div id="toast" class="toast" role="status"></div>
+
+  <!-- Чит-меню (cheats.js): отладка, перед выпуском игры убрать. -->
+  <div id="cheat-menu" class="cheat-menu" aria-hidden="true"></div>
+
+  <!-- Стартовое меню: поверх всего приложения, видно сразу при запуске. -->
+  <div id="start-menu" class="start-menu" aria-hidden="false">
+    <div id="start-main" class="start-view">
+      <div class="start-logo">⚔️</div>
+      <h1 class="start-title"><span class="start-title-text">Dimarus_38</span></h1>
+      <div class="start-buttons">
+        <button class="btn-primary start-btn" type="button" data-act="play">Играть</button>
+        <button class="btn-menu start-btn" type="button" data-act="settings">Настройки</button>
+        <button class="btn-menu start-btn" type="button" data-act="guide">Справочник для Димы</button>
+        <button class="btn-menu btn-menu-danger start-btn" type="button" data-act="exit">Выйти из игры</button>
+      </div>
+    </div>
+
+    <div id="start-page" class="start-view" hidden>
+      <h2 id="start-page-title" class="start-page-title"></h2>
+      <p class="start-page-text">Пока пусто</p>
+      <button class="btn-menu start-btn" type="button" data-act="back">← Назад</button>
+    </div>
+
+    <div id="start-closed" class="start-view" hidden>
+      <div class="start-logo">👋</div>
+      <h2 class="start-page-title">Игра закрыта</h2>
+      <p class="start-page-text">Можно закрыть вкладку</p>
+      <button class="btn-menu start-btn" type="button" data-act="menu">В меню</button>
+    </div>
+  </div>
+</div>
+
+<!-- Баннер ошибок: в Koder нет консоли, поэтому ошибки показываются на экране. Тап по баннеру скрывает его. -->
+<script>
+(function () {
+  function showError(text) {
+    var b = document.getElementById('err-banner');
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'err-banner';
+      b.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;padding:10px 12px;' +
+        'background:#8b1c2c;color:#fff;font:12px/1.35 monospace;white-space:pre-wrap;' +
+        'word-break:break-all;max-height:45%;overflow:auto;';
+      b.addEventListener('click', function () { b.style.display = 'none'; });
+      document.body.appendChild(b);
+    }
+    b.style.display = 'block';
+    b.textContent += (b.textContent ? '\n\n' : '') + text;
+  }
+
+  window.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t !== window && t.tagName) {
+      if (t.tagName === 'SCRIPT') showError('Не загружен файл: ' + (t.getAttribute('src') || ''));
+      return; // ошибки картинок обрабатывает заглушка
+    }
+    var file = (e.filename || '').split('/').pop();
+    showError('Ошибка: ' + e.message + '\n' + file + ':' + e.lineno);
+  }, true);
+
+  window.addEventListener('unhandledrejection', function (e) {
+    showError('Ошибка (promise): ' + (e.reason && e.reason.message ? e.reason.message : e.reason));
+  });
+})();
+</script>
+
+<!-- Порядок подключения важен: каждый следующий файл использует предыдущие. -->
+<script src="./data.js"></script>
+<script src="./assets.js"></script>
+<script src="./state.js"></script>
+<script src="./menu.js"></script>
+<script src="./battle-ui.js"></script>
+<script src="./battle.js"></script>
+<script src="./campaign.js"></script>
+<script src="./missions.js"></script>
+<script src="./shop.js"></script>
+<script src="./cheats.js"></script>
+<script src="./tutorial.js"></script>
+<script src="./startmenu.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>

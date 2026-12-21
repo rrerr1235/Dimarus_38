@@ -1,0 +1,75 @@
+/* style-shop.css — вкладка «Магазин» (shop.js). Подключается после style-cheats.css. */
+
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.shop-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.shop-item.owned { opacity: 0.6; }
+
+.shop-thumb {
+  flex: 0 0 auto;
+  width: 72px;
+  aspect-ratio: 864 / 1184;
+  border-radius: 8px;
+  background: radial-gradient(circle at 50% 35%, #3a2f5c, #1c1730);
+  overflow: hidden;
+}
+
+.shop-thumb .sprite-placeholder {
+  padding: 0;
+  gap: 0;
+  border-width: 1px;
+  border-radius: 6px;
+}
+
+.shop-thumb .sprite-placeholder-icon { font-size: 26px; }
+.shop-thumb .sprite-placeholder-label { display: none; }
+
+.shop-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.shop-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.shop-role {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.shop-stats {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.shop-price {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.shop-price.free { color: var(--good); }
+.shop-price.lack { color: var(--bad); }
+
+.shop-buy {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  font-size: 14px;
+}
